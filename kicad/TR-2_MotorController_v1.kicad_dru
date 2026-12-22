@@ -1,0 +1,5 @@
+(version 1)
+# 2026-12-18 絶縁の境目：マイコン側 GND の面を、フォトカプラ U107 より先のサーボ側の銅から 1mm 以上離す（線は対象外）
+(rule "Clearance between GND plane and servo side"
+	(constraint clearance (min 1mm))
+	(condition "A.Type == 'Zone' && A.NetName == 'GND' && (B.NetName == '/Servo/GNDs' || B.NetName == '/Servo/Vs' || B.NetName == '/Servo/5V(Vs)' || B.NetName == '/Servo/servo_1' || B.NetName == '/Servo/servo_2' || B.NetName == '/Servo/servo_3' || B.NetName == '/Servo/servo_4' || B.NetName == 'Net-(XT60_PW1-VCC)')"))
